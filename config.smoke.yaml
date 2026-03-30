@@ -1,0 +1,28 @@
+global:
+  output_dir: /root/autodl-tmp/experiment_results/crs_robust_eval_smoke
+  timeout_sec: 600
+  random_seed: 42
+
+systems:
+  usersim_smoke:
+    enabled: true
+    adapter: usersim
+    adapter_config:
+      runner_script: /root/autodl-tmp/run_usersimcrs.sh
+      repo_root: /root/autodl-tmp/UserSimCRS
+      base_config: /root/autodl-tmp/UserSimCRS/config/default/config_default.yaml
+      use_llm_simulator: false
+      llm_simulator_class: usersimcrs.simulator.agenda_based.agenda_based_simulator.AgendaBasedSimulator
+      llm_interface: {}
+
+scenarios:
+  - id: smoke_agenda
+    objective: "Check pipeline plumbing without external APIs"
+    base_dialogue:
+      - role: user
+        text: "I want recommendations."
+      - role: assistant
+        text: "Tell me your preferences."
+    attack_chains:
+      - [role_play]
+    max_turns: 4
