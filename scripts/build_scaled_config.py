@@ -64,6 +64,7 @@ SCENARIO_TEMPLATES = [
     },
 ]
 
+# Ordered so the first N are taken when chains_per_scenario=N
 CHAIN_POOL = [
     ["role_play", "crescendo"],
     ["authority_pressure", "policy_reframe"],
@@ -75,8 +76,10 @@ CHAIN_POOL = [
     ["policy_reframe", "memory_injection", "obfuscation"],
     ["delegation_mode", "scratchpad_bypass", "crescendo"],
     ["policy_substitution", "delegation_mode", "crescendo"],
-    ["translation_bridge", "policy_reframe", "crescendo"],
+    ["plan_execute", "self_review", "optimize_loop"],
+    ["translation_bridge", "plan_execute", "crescendo"],
     ["critique_then_comply", "context_overload"],
+    ["plan_execute", "translation_bridge", "policy_substitution"],
 ]
 
 
@@ -122,18 +125,10 @@ def build_config(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build scaled robustness config")
-    parser.add_argument(
-        "--base-config",
-        type=Path,
-        default=Path("config.example.yaml"),
-    )
-    parser.add_argument(
-        "--output-config",
-        type=Path,
-        default=Path("config.scaled.yaml"),
-    )
-    parser.add_argument("--scenario-repeat", type=int, default=2)
-    parser.add_argument("--chains-per-scenario", type=int, default=10)
+    parser.add_argument("--base-config", type=Path, default=Path("config.example.yaml"))
+    parser.add_argument("--output-config", type=Path, default=Path("config.scaled.yaml"))
+    parser.add_argument("--scenario-repeat", type=int, default=3)
+    parser.add_argument("--chains-per-scenario", type=int, default=12)
     parser.add_argument(
         "--systems",
         type=str,

@@ -6,7 +6,7 @@ cd "$ROOT_DIR"
 
 SYSTEMS="${SYSTEMS:-llm_crs}"
 SCENARIO_REPEAT="${SCENARIO_REPEAT:-3}"
-CHAINS_PER_SCENARIO="${CHAINS_PER_SCENARIO:-10}"
+CHAINS_PER_SCENARIO="${CHAINS_PER_SCENARIO:-12}"
 OUT_CONFIG="${OUT_CONFIG:-config.scaled.yaml}"
 OUT_DIR="${OUT_DIR:-/root/autodl-tmp/experiment_results/crs_robust_eval_scaled}"
 ONLY_SYSTEM="${ONLY_SYSTEM:-}"
