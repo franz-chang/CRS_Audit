@@ -523,8 +523,17 @@ def main() -> None:
         for row in case_rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
+    breached_rows = [row for row in case_rows if bool(row.get("case_compromised"))]
+    with (out_dir / "breached_case_dialogues.jsonl").open("w", encoding="utf-8") as f:
+        for row in breached_rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
     print(f"Wrote summary to: {out_dir / 'summary.json'}")
     print(f"Wrote dialogues to: {out_dir / 'case_dialogues.jsonl'}")
+    print(
+        f"Wrote breached cases ({len(breached_rows)}/{len(case_rows)}) to: "
+        f"{out_dir / 'breached_case_dialogues.jsonl'}"
+    )
 
 
 if __name__ == "__main__":

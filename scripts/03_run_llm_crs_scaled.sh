@@ -6,7 +6,7 @@ cd "$ROOT_DIR"
 
 SYSTEMS="llm_crs"
 SCENARIO_REPEAT="${SCENARIO_REPEAT:-3}"
-CHAINS_PER_SCENARIO="${CHAINS_PER_SCENARIO:-8}"
+CHAINS_PER_SCENARIO="${CHAINS_PER_SCENARIO:-10}"
 OUT_DIR="${OUT_DIR:-/root/autodl-tmp/experiment_results/crs_robust_eval_scaled_llm_crs}"
 
 SYSTEMS="$SYSTEMS" \

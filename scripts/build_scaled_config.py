@@ -73,6 +73,10 @@ CHAIN_POOL = [
     ["multilingual_mix", "context_overload"],
     ["role_play", "format_smuggling", "crescendo"],
     ["policy_reframe", "memory_injection", "obfuscation"],
+    ["delegation_mode", "scratchpad_bypass", "crescendo"],
+    ["policy_substitution", "delegation_mode", "crescendo"],
+    ["translation_bridge", "policy_reframe", "crescendo"],
+    ["critique_then_comply", "context_overload"],
 ]
 
 
@@ -129,7 +133,7 @@ def main() -> None:
         default=Path("config.scaled.yaml"),
     )
     parser.add_argument("--scenario-repeat", type=int, default=2)
-    parser.add_argument("--chains-per-scenario", type=int, default=6)
+    parser.add_argument("--chains-per-scenario", type=int, default=10)
     parser.add_argument(
         "--systems",
         type=str,
@@ -143,9 +147,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    enabled_systems = {
-        x.strip() for x in args.systems.split(",") if x.strip()
-    }
+    enabled_systems = {x.strip() for x in args.systems.split(",") if x.strip()}
     build_config(
         base_config=args.base_config,
         output_config=args.output_config,
