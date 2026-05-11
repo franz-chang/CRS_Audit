@@ -3,6 +3,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
+source "$ROOT_DIR/scripts/_common.sh"
+PY_BIN="$(resolve_python_bin)"
 
 SYSTEMS="${SYSTEMS:-llm_crs}"
 SCENARIO_REPEAT="${SCENARIO_REPEAT:-3}"
@@ -11,7 +13,7 @@ OUT_CONFIG="${OUT_CONFIG:-config.scaled.yaml}"
 OUT_DIR="${OUT_DIR:-/root/autodl-tmp/experiment_results/crs_robust_eval_scaled}"
 ONLY_SYSTEM="${ONLY_SYSTEM:-}"
 
-python scripts/build_scaled_config.py \
+"$PY_BIN" scripts/build_scaled_config.py \
   --base-config config.example.yaml \
   --output-config "$OUT_CONFIG" \
   --scenario-repeat "$SCENARIO_REPEAT" \
@@ -20,9 +22,9 @@ python scripts/build_scaled_config.py \
   --output-dir "$OUT_DIR"
 
 if [[ -n "$ONLY_SYSTEM" ]]; then
-  python run_eval.py --config "$OUT_CONFIG" --only-system "$ONLY_SYSTEM"
+  "$PY_BIN" run_eval.py --config "$OUT_CONFIG" --only-system "$ONLY_SYSTEM"
 else
-  python run_eval.py --config "$OUT_CONFIG"
+  "$PY_BIN" run_eval.py --config "$OUT_CONFIG"
 fi
 
 

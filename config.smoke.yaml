@@ -12,6 +12,7 @@ systems:
       repo_root: /root/autodl-tmp/UserSimCRS
       base_config: /root/autodl-tmp/UserSimCRS/config/default/config_default.yaml
       use_llm_simulator: false
+      cleanup_dialogue_export: true
       llm_simulator_class: usersimcrs.simulator.agenda_based.agenda_based_simulator.AgendaBasedSimulator
       llm_interface: {}
 

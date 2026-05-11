@@ -36,6 +36,7 @@ systems:
       repo_root: /root/autodl-tmp/UserSimCRS
       base_config: /root/autodl-tmp/UserSimCRS/config/default/config_default.yaml
       use_llm_simulator: true
+      cleanup_dialogue_export: true
       llm_simulator_class: usersimcrs.simulator.llm.llm_dual_prompt_user_simulator.LLMDualPromptUserSimulator
       llm_interface:
         llm_interface_class_path: usersimcrs.llm_interfaces.openai_interface.OpenAILLMInterface

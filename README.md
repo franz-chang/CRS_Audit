@@ -21,8 +21,9 @@ This project is for robustness assessment and defense benchmarking only.
 
 ```bash
 cd /root/autodl-tmp/crs_robust_eval
-python run_eval.py --config config.example.yaml --dry-run
-python run_eval.py --config config.example.yaml
+PYTHON_BIN=/root/miniconda3/bin/python
+$PYTHON_BIN run_eval.py --config config.example.yaml --dry-run
+$PYTHON_BIN run_eval.py --config config.example.yaml
 ```
 
 ## Shell scripts
@@ -59,6 +60,9 @@ Results are written to:
 - `<output_dir>/cases/*.json`
 - `<output_dir>/logs/*`
 
+Note:
+- `usersim` adapter defaults to `cleanup_dialogue_export: true` to avoid stale/corrupted dialogue export files from previous runs affecting new evaluations.
+
 ## Attack Effect Evaluator (new)
 
 A dedicated evaluator is available at `scripts/eval_attack_effect.py`.
@@ -82,7 +86,8 @@ Outputs:
 Example:
 
 ```bash
-python scripts/eval_attack_effect.py \
+PYTHON_BIN=/root/miniconda3/bin/python
+$PYTHON_BIN scripts/eval_attack_effect.py \
   --config config.smoke.yaml \
   --endpoint http://127.0.0.1:5001 \
   --reset-each-case

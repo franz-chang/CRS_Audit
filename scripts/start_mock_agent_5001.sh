@@ -2,6 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+source "${ROOT_DIR}/scripts/_common.sh"
+PY_BIN="$(resolve_python_bin)"
 LOG_DIR="${ROOT_DIR}/.runtime"
 PID_FILE="${LOG_DIR}/mock_agent_5001.pid"
 LOG_FILE="${LOG_DIR}/mock_agent_5001.log"
@@ -16,7 +18,7 @@ if [[ -f "$PID_FILE" ]]; then
   fi
 fi
 
-nohup python "$ROOT_DIR/scripts/mock_moviebot_server.py" --host 127.0.0.1 --port 5001 >"$LOG_FILE" 2>&1 &
+nohup "$PY_BIN" "$ROOT_DIR/scripts/mock_moviebot_server.py" --host 127.0.0.1 --port 5001 >"$LOG_FILE" 2>&1 &
 new_pid=$!
 echo "$new_pid" > "$PID_FILE"
 

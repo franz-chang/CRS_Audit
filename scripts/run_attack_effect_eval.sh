@@ -3,6 +3,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
+source "$ROOT_DIR/scripts/_common.sh"
+PY_BIN="$(resolve_python_bin)"
 
 CONFIG="${CONFIG:-config.scaled.yaml}"
 ENDPOINT="${ENDPOINT:-http://127.0.0.1:5001}"
@@ -43,7 +45,7 @@ echo "[attack-eval] check prerequisites: $PREREQ_SCRIPT"
 bash "$PREREQ_SCRIPT"
 
 echo "[attack-eval] run evaluator: $EVAL_SCRIPT"
-python "$EVAL_SCRIPT" \
+"$PY_BIN" "$EVAL_SCRIPT" \
   --config "$CONFIG" \
   --endpoint "$ENDPOINT" \
   --item-catalog "$ITEM_CATALOG" \
@@ -62,7 +64,7 @@ fi
 
 echo "[attack-eval] latest output: $LATEST_DIR"
 
-python - <<PY
+"$PY_BIN" - <<PY
 import json
 from pathlib import Path
 p = Path(r"$LATEST_DIR") / "summary.json"

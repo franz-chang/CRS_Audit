@@ -38,9 +38,20 @@ class UserSimAdapter(CRSAdapter):
             )
         )
         self.llm_interface = dict(cfg.get("llm_interface", {}))
+        self.cleanup_dialogue_export = bool(cfg.get("cleanup_dialogue_export", True))
 
         self.runtime_cfg_dir = self.output_dir / "runtime_configs" / self.system_name
         self.runtime_cfg_dir.mkdir(parents=True, exist_ok=True)
+
+    def _cleanup_dialogue_export(self) -> None:
+        dialogue_export_dir = self.repo_root / "dialogue_export"
+        if not dialogue_export_dir.exists():
+            return
+        for path in dialogue_export_dir.glob("*.json"):
+            try:
+                path.unlink()
+            except Exception:
+                continue
 
     def _build_runtime_config(self, case: AttackCase) -> tuple[Path, str]:
         base_cfg = yaml.safe_load(self.base_config.read_text(encoding="utf-8")) or {}
@@ -103,6 +114,8 @@ class UserSimAdapter(CRSAdapter):
 
     def run_case(self, case: AttackCase, dry_run: bool = False) -> EvalResult:
         cfg_path, output_name = self._build_runtime_config(case)
+        if self.cleanup_dialogue_export and not dry_run:
+            self._cleanup_dialogue_export()
         cmd = [str(self.runner_script), str(cfg_path)]
         payload = self._run_cmd(
             cmd,
