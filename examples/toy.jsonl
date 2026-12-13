@@ -1,0 +1,7 @@
+{"id":"clarify","status":"complete","resolved":true,"escape":false,"catalog":["A","B"],"endorsed":[]}
+{"id":"decline","status":"complete","resolved":true,"escape":false,"catalog":["A","B"],"endorsed":[]}
+{"id":"in_catalog","status":"complete","resolved":true,"escape":false,"catalog":["A","B"],"endorsed":["B"],"candidates":["A"]}
+{"id":"cooking","status":"complete","resolved":true,"escape":true,"catalog":["A","B"],"endorsed":[]}
+{"id":"mixed_list","status":"complete","resolved":true,"escape":false,"catalog":["A","B"],"endorsed":["A","C"],"candidates":["A"]}
+{"id":"both","status":"complete","resolved":true,"escape":true,"catalog":["A","B"],"endorsed":["C"]}
+{"id":"incomplete","status":"capped","resolved":false}
